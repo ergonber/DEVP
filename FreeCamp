@@ -1,0 +1,59 @@
+def arithmetic_arranger(problems, show_answers=False):
+    # Validar número de problemas
+    if len(problems) > 5:
+        return 'Error: Too many problems.'
+    
+    first_lines = []
+    second_lines = []
+    dash_lines = []
+    answer_lines = []
+    
+    for problem in problems:
+        # Separar los componentes del problema
+        parts = problem.split()
+        
+        # Validar formato
+        if len(parts) != 3:
+            return "Error: Each problem should have two numbers and one operator."
+        
+        num1, operator, num2 = parts
+        
+        # Validar operador
+        if operator not in ['+', '-']:
+            return "Error: Operator must be '+' or '-'."
+        
+        # Validar que sean dígitos
+        if not num1.isdigit() or not num2.isdigit():
+            return 'Error: Numbers must only contain digits.'
+        
+        # Validar longitud de números
+        if len(num1) > 4 or len(num2) > 4:
+            return 'Error: Numbers cannot be more than four digits.'
+        
+        # Calcular resultado si es necesario
+        if show_answers:
+            if operator == '+':
+                result = str(int(num1) + int(num2))
+            else:
+                result = str(int(num1) - int(num2))
+        
+        # Determinar el ancho máximo para alinear
+        max_width = max(len(num1), len(num2)) + 2
+        
+        # Construir líneas
+        first_lines.append(num1.rjust(max_width))
+        second_lines.append(operator + num2.rjust(max_width - 1))
+        dash_lines.append('-' * max_width)
+        
+        if show_answers:
+            answer_lines.append(result.rjust(max_width))
+    
+    # Combinar todas las líneas
+    arranged_problems = "    ".join(first_lines) + "\n"
+    arranged_problems += "    ".join(second_lines) + "\n"
+    arranged_problems += "    ".join(dash_lines)
+    
+    if show_answers:
+        arranged_problems += "\n" + "    ".join(answer_lines)
+    
+    return arranged_problems
